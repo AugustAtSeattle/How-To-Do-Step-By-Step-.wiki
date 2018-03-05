@@ -33,9 +33,42 @@ b:8
 b:9
 #button 9 = control + c + chrome + control + v + return = copy , open chrome ,paste and search
 ```
-### Step 5 Start and Reload Config Files
+### Step 5 Restart and Reload Config Files
+
+` xbindkeys -f ~/.xbindkeysrc`
 
 ` killall -s1 xbindkeys &`
 
-` xbindkeys -f ~/.xbindkeysrc`
+### Ref: Some Useful keys
+
+
+These keys are case sensitive.
+
+```
+Home
+Left
+Up
+Right
+Down
+Page_Up
+Page_Down
+End
+Return
+BackSpace
+Tab
+Escape
+Delete
+Shift_L
+Shift_R
+Control_L
+Control_R
+Meta_L
+Meta_R
+Alt_L
+Alt_R
+Multi_key
+Super_L
+Super_R
+```
+
 
