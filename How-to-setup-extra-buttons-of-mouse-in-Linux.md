@@ -8,26 +8,34 @@ I bought a Logitech mouse. It works well on windows and mac. But Its extra butto
 
 `xev | grep -A2 ButtonPress`
 
-### Step 3 create Config Files
+### Step 3 Create Config Files
 
 `xbindkeys --defaults > ~/.xbindkeysrc`
 
-### Step 4 Edit Config Files and example
+### Step 4 Edit Config Files and Example
 
 `gedit ~/.xbindkeysrc`
 
 ```
-"xte 'mouseclick 1' 'Sleep 3' 'keydown Control_L' 'keydown Shift_L' 'key Tab' 'keyup Control_L' 'keyup Shift_L'" 
+"xte 'keydown Control_L' 'keydown Shift_L' 'key Tab' 'keyup Control_L' 'keyup Shift_L'"
 b:6
-"xte 'mouseclick 1' 'Sleep 3' 'keydown Control_L' 'key Tab' 'keyup Control_L' " 
+#button 6 = control + shift + tab = move to right tab
+
+"xte 'keydown Control_L'  'key Tab' 'keyup Control_L' "
 b:7
-"xte 'mouseclick 1' 'Sleep 3' 'keydown Control_L' 'key w' 'keyup Control_L' " 
+#button 7 = control + tab = move to right tab
+
+"xte 'keydown Control_L'  'key w' 'keyup Control_L' "
 b:8
-"xte 'keydown Control_L' 'key c' 'keyup Control_L' 'key Return' && google-chrome && xte 'keydown Control_L' 'key v' 'keyup Control_L' 'key Return'" 
+#button 8 = control + w = close tab
+
+"`xte 'keydown Control_L'  'key c' 'keyup Control_L' ` && google-chrome 'www.google.com' && sleep 0.5 && `xte 'keydown Control_L'  'key v' 'keyup Control_L' 'key Return'`"
 b:9
+#button 9 = control + c + chrome + control + v + return = copy , open chrome ,paste and search
 ```
 ### Step 5 Start and Reload Config Files
 
 ` killall -s1 xbindkeys &`
+
 ` xbindkeys -f ~/.xbindkeysrc`
 
